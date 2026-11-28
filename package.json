@@ -1,0 +1,42 @@
+{
+  "name": "jsonsafe-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline lossless int64/BigInt JSON & JSONL parser, nested log un-escaper, RFC 6902 diff, and 5-target schema generator MCP server, CLI, and GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "author": "z121245017-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z121245017-ai/jsonsafe-mcp.git"
+  },
+  "homepage": "https://github.com/z121245017-ai/jsonsafe-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/z121245017-ai/jsonsafe-mcp/issues"
+  },
+  "bin": {
+    "jsonsafe-mcp": "./bin/jsonsafe-mcp.mjs",
+    "jsonsafe-action": "./bin/github-action.mjs"
+  },
+  "main": "./src/mcpServer.mjs",
+  "scripts": {
+    "start": "node ./bin/jsonsafe-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "json",
+    "jsonl",
+    "bigint",
+    "int64",
+    "snowflake",
+    "json-patch",
+    "rfc6902",
+    "zod",
+    "json-schema",
+    "github-actions"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

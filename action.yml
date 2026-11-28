@@ -1,0 +1,61 @@
+name: 'JsonSafe Lossless BigInt JSON/JSONL, Schema & RFC 6902 CI Gate'
+description: 'Audit JSON and JSONL fixtures or logs for IEEE-754 int64/decimal rounding hazards (> 2^53 - 1), duplicate keys, and emit TypeScript/Zod/Go/Postgres/JSON Schema.'
+author: 'z121245017-ai'
+
+branding:
+  icon: 'code'
+  color: 'green'
+
+inputs:
+  paths:
+    description: 'Newline-, comma-, or space-separated JSON/JSONL files or directories scanned for IEEE-754 int64 and decimal truncation hazards.'
+    required: false
+    default: '.'
+  expand-unescaped:
+    description: 'When true (default), recursively parses stringified JSON fields inside logs to catch nested int64 rounding hazards.'
+    required: false
+    default: 'true'
+  fail-on-unsafe:
+    description: 'When true (default), fails the CI gate whenever an unquoted number exceeds Number.MAX_SAFE_INTEGER or IEEE-754 float64 precision.'
+    required: false
+    default: 'true'
+  fail-on-duplicate-keys:
+    description: 'When true, fails the CI gate whenever duplicate keys appear within the same JSON object.'
+    required: false
+    default: 'false'
+  schema-target:
+    description: 'Optional schema target generated from the primary scanned file: "ts", "zod", "go", "postgres", or "jsonschema".'
+    required: false
+    default: ''
+  schema-output:
+    description: 'Optional workspace-relative file path to write the inferred schema or codegen output.'
+    required: false
+    default: ''
+  root-name:
+    description: 'Root TypeScript/Go/Zod identifier name used when generating schemas (defaults to "PayloadRecord").'
+    required: false
+    default: 'PayloadRecord'
+  ignore:
+    description: 'Comma-separated directory or file names skipped during workspace JSON/JSONL discovery.'
+    required: false
+    default: 'node_modules,.git,dist,build,coverage,vendor,test,tests,package.json,package-lock.json,tsconfig.json,glama.json'
+
+outputs:
+  scanned-files:
+    description: 'Total count of JSON and JSONL files discovered and audited.'
+  total-rows:
+    description: 'Total count of JSON objects or JSONL stream rows inspected.'
+  unsafe-hazards:
+    description: 'Total count of IEEE-754 int64, uint64, or arbitrary-precision decimal truncation hazards.'
+  duplicate-keys:
+    description: 'Total count of duplicate object keys detected across scanned files.'
+  passed:
+    description: 'Boolean string ("true" or "false") indicating whether all scanned files passed the CI gate.'
+  schema-path:
+    description: 'Resolved file path of the generated schema output when schema-output is configured.'
+  report-json:
+    description: 'Structured JSON summary of all audited files and precision findings.'
+
+runs:
+  using: 'node20'
+  main: 'bin/github-action.mjs'
