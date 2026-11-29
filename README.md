@@ -2,6 +2,10 @@
 
 [![z121245017-ai/jsonsafe-mcp MCP server](https://glama.ai/mcp/servers/z121245017-ai/jsonsafe-mcp/badges/score.svg)](https://glama.ai/mcp/servers/z121245017-ai/jsonsafe-mcp)
 
+> - **Live Browser Sandbox (Zero Install, Zero Upload)**: **[https://z121245017-ai.github.io/try/#jsonsafe](https://z121245017-ai.github.io/try/#jsonsafe)** · Full 6-tool workbench: **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)** (`connect-src 'none'`).
+> - **Open-Core Edition Split**: This MIT repo provides the full local CLI, `stdio` MCP server, and `@v1` GitHub Action; **JsonSafe Pro** adds multi-thousand-row `.jsonl` batch inference, visual `RFC 6902` diff export, and an air-gapped single-file HTML studio.
+> - **Self-Serve Commercial Checkout**: Unlock **JsonSafe Pro (`$6.90`)** or the **8-in-1 Offline Developer Suite (`$29.00`)** via Base `USDC` / BSC `USDT` at **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)**.
+
 Zero-dependency, 100% offline **Model Context Protocol (`MCP`) Server**, **CLI**, and **GitHub Action** enabling AI coding agents (Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity) and pull-request CI pipelines to inspect **`.json`** and **`1,000+` row `.jsonl` / `NDJSON`** payloads **without `JSON.parse()` IEEE-754 float64 truncation (`> 2^53 - 1`)**, decode **Twitter / Discord / Epoch 64-bit Snowflake timestamps**, recursively un-escape **nested stringified JSON logs**, compute **lossless `RFC 6902` JSON Patches** catching `1-ULP` `int64` mutations, and emit **TypeScript**, **Zod v3**, **Go `struct`**, **PostgreSQL `CREATE TABLE`**, and **JSON Schema Draft 2020-12** definitions.
 
 ## MCP Tools Exposed (`stdio`)
